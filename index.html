@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบฟอร์มตรวจสอบกล่อง iSmart OEE — SMC TESTBED</title>
+  <title>แบบฟอร์มตรวจสอบการทำงานกล่อง iSmart OEE — SMC TESTBED</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -36,7 +36,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       border: 1px solid var(--line-bright);
       background: rgba(13, 9, 11, 0.92);
@@ -248,26 +248,86 @@
       padding: 2px 9px;
     }
 
-    .item-row {
+    .item-card {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.12s;
+    }
+    .item-card:last-child { border-bottom: none; }
+    .item-card:hover { background: var(--bg-row-hover); }
+
+    .item-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.88rem;
-      transition: background 0.12s;
+      align-items: flex-start;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .item-row:last-child { border-bottom: none; }
-    .item-row:hover { background: var(--bg-row-hover); }
+
+    .item-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1 1 420px;
+    }
+
+    .item-seq {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #fca5a5;
+      background: #1a0c10;
+      border: 1px solid var(--line-bright);
+      padding: 2px 7px;
+    }
+
+    .item-name { font-weight: 600; font-size: 0.92rem; }
+
+    .ref-tag {
+      font-size: 0.72rem;
+      color: #d4d4d8;
+      background: #140f12;
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+    }
+
+    .item-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    @media (max-width: 780px) { .item-guide-grid { grid-template-columns: 1fr; } }
+
+    .guide-box {
+      background: #0c080a;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      line-height: 1.45;
+    }
+    .guide-box strong { color: #e4e4e7; font-weight: 600; }
+
+    .item-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 780px) { .item-action-grid { grid-template-columns: 1fr; } }
+
+    .item-action-grid input {
+      height: 32px;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+    }
 
     .item-controls {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-left: auto;
     }
 
     .inline-input-wrap {
@@ -374,7 +434,7 @@
 <body>
   <div class="container">
     <div class="pattern-band" aria-hidden="true">
-      <span>// ISMART_OEE_BOX_QC_MATRIX_01 // RED_GRID_PROTOCOL</span>
+      <span>// CLONE_AND_QC_ISMART_OEE // BOX_INSPECTION_PROTOCOL</span>
       <span>010101 // BURN_IN // MODBUS_TCP_RTU // 010101</span>
     </div>
 
@@ -386,10 +446,10 @@
         <div>
           <div class="badges">
             <span class="badge-red">SMC | iSmart OEE BOX TESTBED</span>
-            <span class="badge-sync" id="syncBadge">Google Sheets: พร้อมบันทึก</span>
+            <span class="badge-sync" id="syncBadge">พร้อมบันทึก</span>
           </div>
-          <h1>แบบฟอร์มตรวจสอบกล่อง iSmart OEE</h1>
-         
+          <h1>แบบฟอร์มตรวจสอบการทำงานกล่อง iSmart OEE</h1>
+        
         </div>
       </div>
       <div class="action-cell">
@@ -481,46 +541,136 @@ const ALL_SECTIONS = [
     idx: 0, num: '1',
     title: 'การจ่ายไฟและการแสดงผล',
     items: [
-      'แหล่งจ่ายไฟและการเริ่มทำงาน (9-24 VDC)',
-      'Local Dashboard ผ่าน Micro HDMI'
+      {
+        seq: 1,
+        name: 'แหล่งจ่ายไฟและการเริ่มทำงาน',
+        method: 'จ่ายไฟให้กล่องตามช่วงแรงดันที่ระบุในเอกสาร QC (9–24 VDC) แล้วสังเกตการเริ่มทำงาน',
+        expected: 'กล่องเริ่มทำงานและเข้าสู่หน้าระบบได้',
+        ref: 'หน้า 15',
+        hasVoltage: true
+      },
+      {
+        seq: 2,
+        name: 'Local Dashboard ผ่าน Micro HDMI',
+        method: 'เชื่อมต่อจอ Monitor ด้วยสาย Micro HDMI to HDMI และเชื่อมต่อ USB ตามการทดสอบในเอกสาร',
+        expected: 'แสดงผล Local Dashboard บนจอได้',
+        ref: 'หน้า 13–15'
+      }
     ]
   },
   {
     idx: 1, num: '2',
     title: 'การเชื่อมต่อเครือข่ายและ Dashboard',
     items: [
-      'LAN',
-      'Wi-Fi',
-      'Remote Local Dashboard และ Grafana Dashboard',
-      'การเปิด-ปิด Grafana Dashboard'
+      {
+        seq: 3,
+        name: 'LAN',
+        method: 'เชื่อมต่อสาย LAN และตรวจสอบไฟ LED ที่พอร์ต/สถานะ LAN',
+        expected: 'ไฟ LED แสดงสีเขียว และคงค่า Default ตามคู่มือ',
+        ref: 'หน้า 16–17'
+      },
+      {
+        seq: 4,
+        name: 'Wi-Fi',
+        method: 'เข้าเมนู Network Page เลือก Wi-Fi กด Set เพื่อตั้งค่า จากนั้นกด Save และรอสถานะการเชื่อมต่อ',
+        expected: 'ไฟ LED แสดงสีเขียวเมื่อเชื่อมต่อสำเร็จ',
+        ref: 'หน้า 16–17'
+      },
+      {
+        seq: 5,
+        name: 'Remote Local Dashboard และ Grafana Dashboard',
+        method: 'เชื่อมต่อผ่าน LAN แล้วทดสอบเข้า Local Dashboard ที่พอร์ต 1880 และ Grafana ที่พอร์ต 3000 ตามที่กำหนดในเอกสาร',
+        expected: 'สามารถเข้าถึง Dashboard ทั้งสองระบบได้',
+        ref: 'หน้า 20–22'
+      },
+      {
+        seq: 6,
+        name: 'การเปิด–ปิด Grafana Dashboard',
+        method: 'ทดสอบเปิดการแสดง Grafana Dashboard จากเมนู Config และปิดการแสดงผลหลังทดสอบ',
+        expected: 'เปิด/ปิดได้ และปิดการแสดงผล Grafana หลังการทดสอบทุกครั้ง',
+        ref: 'หน้า 22'
+      }
     ]
   },
   {
     idx: 2, num: '3',
     title: 'Firmware และการรับส่งข้อมูล',
     items: [
-      'สถานะ Firmware',
-      'FTP Connection',
-      'SMS iSmart OEE'
+      {
+        seq: 7,
+        name: 'สถานะ Firmware',
+        method: 'ตรวจสอบเวอร์ชัน Firmware ที่แสดงในระบบ หากจำเป็นต้อง Update ให้ตรวจว่ามี Firmware ใหม่และมีการเชื่อมต่ออินเทอร์เน็ตภายนอกก่อน',
+        expected: 'แสดงเวอร์ชันปัจจุบัน; เมื่อ Update ต้องแสดงขั้นตอน Download Firmware, Update Modules และ Reboot Dashboard',
+        ref: 'หน้า 18–19'
+      },
+      {
+        seq: 8,
+        name: 'FTP Connection',
+        method: 'ใช้โปรแกรม FileZilla ทดสอบเชื่อมต่อด้วย Host เป็น IP Address ของกล่อง และ Port 21 โดยใช้บัญชีที่ได้รับอนุญาต',
+        expected: 'เชื่อมต่อได้และพบโฟลเดอร์ /ftp_data',
+        ref: 'หน้า 23–24'
+      }
     ]
   },
   {
     idx: 3, num: '4',
     title: 'การทดสอบ Sensor Input และสัญญาณ',
     items: [
-      'การสื่อสารกับ Arduino ผ่าน RS232',
-      'ไฟแสดงสถานะ DI',
-      'สถานะเครื่องจักรและ Event',
-      'ข้อมูล Product OK/NG และปุ่ม INP6-INP9'
+      {
+        seq: 9,
+        name: 'การสื่อสารกับ Arduino ผ่าน RS232',
+        method: 'เชื่อมต่อ Arduino ผ่าน USB ตรวจสอบ COM Port ใน Device Manager แล้วเปิด PuTTY แบบ Serial ตั้ง Speed 9600',
+        expected: 'โปรแกรม PuTTY แสดงข้อความจากบอร์ด Arduino',
+        ref: 'หน้า 25–29'
+      },
+      {
+        seq: 10,
+        name: 'ไฟแสดงสถานะ DI',
+        method: 'เข้าเมนู Connection และทดสอบ LED Input ตามขั้นตอนในเอกสาร โดยกดปุ่ม 1–9 รวมถึงปุ่ม - และ +; ทดสอบ Off Sensor และกด Reset ตามขั้นตอน',
+        expected: 'LED ของช่องอินพุตตอบสนองตามการกด/สถานะที่ทดสอบ',
+        ref: 'หน้า 30–31'
+      },
+      {
+        seq: 11,
+        name: 'สถานะเครื่องจักรและ Event',
+        method: 'จำลองสัญญาณ On/Off, Running, Minor Stop, Break Down และ Break จาก Arduino/โปรแกรมจำลอง แล้วตรวจ Event Report',
+        expected: 'สถานะเปลี่ยนตามคำสั่ง และ Event Report แสดงเหตุการณ์ที่ทดสอบ',
+        ref: 'หน้า 32–37'
+      },
+      {
+        seq: 12,
+        name: 'ข้อมูล Product OK/NG และปุ่ม INP6–INP9',
+        method: 'ทดสอบสัญญาณ Product OK, Product NG และ Button Input INP6, INP7, INP8, INP9 ตามลำดับการทดสอบ',
+        expected: 'กล่องรับสัญญาณและแสดงผล/บันทึกข้อมูลตามอินพุตที่ทดสอบ',
+        ref: 'หน้า 25–26, 36–37'
+      }
     ]
   },
   {
     idx: 4, num: '5',
     title: 'การสื่อสาร Modbus และการปิดระบบ',
     items: [
-      'Modbus TCP',
-      'Modbus RS485',
-      'การปิดกล่อง iSmart OEE'
+      {
+        seq: 13,
+        name: 'Modbus TCP',
+        method: 'เข้าเมนู Connection ตั้งค่า ModbusTCP ตาม Workspace QC_ModbusTCP.msw และทดสอบ On Connection',
+        expected: 'สถานะการเชื่อมต่อแสดงสีเขียวเมื่อปกติ และสีแดงเมื่อผิดปกติ',
+        ref: 'หน้า 38–40'
+      },
+      {
+        seq: 14,
+        name: 'Modbus RS485',
+        method: 'เข้าเมนู Connection ตั้งค่า ModbusRS485 ตาม Workspace QC_ModbusRS485.msw และทดสอบ On Connection',
+        expected: 'สถานะการเชื่อมต่อแสดงสีเขียวเมื่อปกติ และสีแดงเมื่อผิดปกติ',
+        ref: 'หน้า 38–41'
+      },
+      {
+        seq: 15,
+        name: 'การปิดกล่อง iSmart OEE',
+        method: 'ดำเนินการ Shutdown ผ่านเมนู Power ตามขั้นตอนในเอกสาร',
+        expected: 'ระบบปิดการทำงานตามขั้นตอน',
+        ref: 'หน้า 42'
+      }
     ]
   },
   {
@@ -528,18 +678,26 @@ const ALL_SECTIONS = [
     title: 'การทดสอบการทำงานต่อเนื่อง (Burn-in Test)',
     hasBurnin: true,
     items: [
-      'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง'
+      {
+        seq: 17,
+        name: 'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง',
+        method: 'ทดสอบจ่ายไฟและเปิดใช้งานกล่อง iSmart OEE ต่อเนื่อง',
+        expected: 'บันทึกวันและเวลาเริ่มต้น/สิ้นสุด ตรวจสอบสถานะการทำงานเป็นระยะ รวมถึงการเชื่อมต่อ Dashboard การรับข้อมูล',
+        ref: 'Burn-in'
+      }
     ]
   }
 ];
 
 const ALL_ITEMS = ALL_SECTIONS.flatMap(function(s) {
-  return s.items.map(function(name, iIdx) {
-    return { key: s.idx + '_' + iIdx, name: name };
+  return s.items.map(function(item, iIdx) {
+    return { key: s.idx + '_' + iIdx, name: item.name, seq: item.seq };
   });
 });
 
 let answers = {};
+let issueDetails = {};
+let fixActions = {};
 let metaDraft = {
   box_code: '',
   power_voltage: '',
@@ -552,7 +710,7 @@ let metaDraft = {
   remark: ''
 };
 
-function syncMetaFromDOM() {
+function syncFromDOM() {
   const mapIds = [
     ['boxCode', 'box_code'],
     ['powerVoltage', 'power_voltage'],
@@ -568,9 +726,16 @@ function syncMetaFromDOM() {
     const el = document.getElementById(pair[0]);
     if (el) metaDraft[pair[1]] = el.value;
   });
+
+  ALL_ITEMS.forEach(function(item) {
+    const issueEl = document.getElementById('issue_' + item.key);
+    const fixEl = document.getElementById('fix_' + item.key);
+    if (issueEl) issueDetails[item.key] = issueEl.value;
+    if (fixEl) fixActions[item.key] = fixEl.value;
+  });
 }
 
-function restoreMetaToDOM() {
+function restoreToDOM() {
   const mapIds = [
     ['boxCode', 'box_code'],
     ['powerVoltage', 'power_voltage'],
@@ -586,17 +751,25 @@ function restoreMetaToDOM() {
     const el = document.getElementById(pair[0]);
     if (el) el.value = metaDraft[pair[1]];
   });
+
+  ALL_ITEMS.forEach(function(item) {
+    const issueEl = document.getElementById('issue_' + item.key);
+    const fixEl = document.getElementById('fix_' + item.key);
+    if (issueEl) issueEl.value = issueDetails[item.key] || '';
+    if (fixEl) fixEl.value = fixActions[item.key] || '';
+  });
 }
 
 function renderSections() {
-  syncMetaFromDOM();
+  syncFromDOM();
   const stack = document.getElementById('sectionsStack');
   if (!stack) return;
+
   stack.innerHTML = ALL_SECTIONS.map(function(sec) {
-    const rowsHtml = sec.items.map(function(name, iIdx) {
+    const cardsHtml = sec.items.map(function(item, iIdx) {
       const key = sec.idx + '_' + iIdx;
       const val = answers[key] || '';
-      const extraInput = key === '0_0'
+      const extraInput = item.hasVoltage
         ? '<div class="inline-input-wrap">' +
             '<label for="powerVoltage">ไฟทดสอบ:</label>' +
             '<input type="text" id="powerVoltage" list="voltagePresets" placeholder="เช่น 24 V / 12 V">' +
@@ -609,14 +782,28 @@ function renderSections() {
         : '';
 
       return (
-        '<div class="item-row">' +
-          '<span>' + name + '</span>' +
-          '<div class="item-controls">' +
-            extraInput +
-            '<div class="choice-group">' +
-              '<button type="button" class="choice-btn ok ' + (val === 'ปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ปกติ\')">ปกติ</button>' +
-              '<button type="button" class="choice-btn ng ' + (val === 'ผิดปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ผิดปกติ\')">ผิดปกติ</button>' +
+        '<div class="item-card">' +
+          '<div class="item-top">' +
+            '<div class="item-title-group">' +
+              '<span class="item-seq">#' + item.seq + '</span>' +
+              '<span class="item-name">' + item.name + '</span>' +
+              '<span class="ref-tag">อ้างอิง: ' + item.ref + '</span>' +
             '</div>' +
+            '<div class="item-controls">' +
+              extraInput +
+              '<div class="choice-group">' +
+                '<button type="button" class="choice-btn ok ' + (val === 'ปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ปกติ\')">ปกติ (OK)</button>' +
+                '<button type="button" class="choice-btn ng ' + (val === 'ผิดปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ผิดปกติ\')">ผิดปกติ (NG)</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="item-guide-grid">' +
+            '<div class="guide-box"><strong>วิธีตรวจ:</strong> ' + item.method + '</div>' +
+            '<div class="guide-box"><strong>เกณฑ์/ผลที่ควรพบ:</strong> ' + item.expected + '</div>' +
+          '</div>' +
+          '<div class="item-action-grid">' +
+            '<input type="text" id="issue_' + key + '" placeholder="รายละเอียดปัญหา/สิ่งที่พบ...">' +
+            '<input type="text" id="fix_' + key + '" placeholder="การแก้ไข/ดำเนินการ...">' +
           '</div>' +
         '</div>'
       );
@@ -626,15 +813,15 @@ function renderSections() {
       '<div class="burnin-grid">' +
         '<div class="burnin-cell field">' +
           '<label for="burninStart">เริ่มวันที่ / เวลา</label>' +
-          '<input type="text" id="burninStart" placeholder="เช่น 27/11/2026 09:00">' +
+          '<input type="text" id="burninStart" placeholder="เช่น 01/12/2026 09:00">' +
         '</div>' +
         '<div class="burnin-cell field">' +
           '<label for="burninEnd">สิ้นสุดวันที่ / เวลา</label>' +
-          '<input type="text" id="burninEnd" placeholder="เช่น 28/11/2026 09:00">' +
+          '<input type="text" id="burninEnd" placeholder="เช่น 02/12/2026 09:00">' +
         '</div>' +
         '<div class="burnin-cell field">' +
           '<label for="burninDuration">รวมระยะเวลา</label>' +
-          '<input type="text" id="burninDuration" placeholder="เช่น 24 ชั่วโมง">' +
+          '<input type="text" id="burninDuration" placeholder="เช่น 24 ชั่วโมง / 1 วัน">' +
         '</div>' +
       '</div>'
     ) : '';
@@ -648,12 +835,13 @@ function renderSections() {
           '</div>' +
           '<span class="sec-count">' + sec.items.length + ' รายการ</span>' +
         '</div>' +
-        rowsHtml +
+        cardsHtml +
         burninHtml +
       '</div>'
     );
   }).join('');
-  restoreMetaToDOM();
+
+  restoreToDOM();
   updateSummary();
 }
 
@@ -669,6 +857,8 @@ function markAllOK() {
 
 function clearForm() {
   answers = {};
+  issueDetails = {};
+  fixActions = {};
   metaDraft = {
     box_code: '',
     power_voltage: '',
@@ -680,7 +870,7 @@ function clearForm() {
     burnin_duration: '',
     remark: ''
   };
-  restoreMetaToDOM();
+  restoreToDOM();
   renderSections();
 }
 
@@ -694,7 +884,7 @@ function updateSummary() {
 }
 
 async function submitChecksheet() {
-  syncMetaFromDOM();
+  syncFromDOM();
   const vals = Object.values(answers);
   const okCount = vals.filter(function(v) { return v === 'ปกติ'; }).length;
   const ngCount = vals.filter(function(v) { return v === 'ผิดปกติ'; }).length;
@@ -703,6 +893,18 @@ async function submitChecksheet() {
 
   const detailPayload = Object.assign({}, answers);
   if (voltageVal) detailPayload.power_voltage = voltageVal;
+  detailPayload.issues = issueDetails;
+  detailPayload.fixes = fixActions;
+
+  const collectedNotes = [];
+  ALL_ITEMS.forEach(function(item) {
+    const issue = (issueDetails[item.key] || '').trim();
+    const fix = (fixActions[item.key] || '').trim();
+    if (issue || fix) {
+      collectedNotes.push('#' + item.seq + ' ' + item.name + (issue ? ' [พบ: ' + issue + ']' : '') + (fix ? ' [แก้: ' + fix + ']' : ''));
+    }
+  });
+  const combinedRemark = [metaDraft.remark.trim(), collectedNotes.join(' | ')].filter(Boolean).join(' ; ') || '-';
 
   const record = {
     check_date: document.getElementById('checkDate').value,
@@ -716,7 +918,7 @@ async function submitChecksheet() {
     total_items: ALL_ITEMS.length,
     ok_count: okCount,
     ng_count: ngCount,
-    remark: metaDraft.remark.trim() || '-',
+    remark: combinedRemark,
     detail: detailPayload
   };
 
@@ -726,7 +928,7 @@ async function submitChecksheet() {
   renderHistory(localHistory);
 
   if (!OEE_BOX_GAS_URL.startsWith('https://script.google.com/')) {
-    alert('บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ OEE_BOX_GAS_URL)');
+    alert('บันทึกในเครื่องแล้วค่ะ');
     return;
   }
 
@@ -742,7 +944,7 @@ async function submitChecksheet() {
     if (!res.ok || out.ok === false) throw new Error(out.error || 'บันทึกไม่สำเร็จ');
     badge.textContent = 'Google Sheets: บันทึกแล้ว';
     await loadHistory();
-    alert('บันทึกผลการตรวจสอบกล่อง iSmart OEE เรียบร้อยแล้วค่ะ');
+    alert('บันทึกผลการตรวจสอบการทำงานกล่อง iSmart OEE เรียบร้อยแล้วค่ะ');
   } catch (err) {
     console.error(err);
     badge.textContent = 'บันทึกเฉพาะในเครื่อง';
