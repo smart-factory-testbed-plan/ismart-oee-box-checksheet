@@ -105,7 +105,6 @@
     }
 
     h1 { font-size: 1.25rem; font-weight: 700; }
-    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .action-cell {
       padding: 18px 20px;
@@ -410,7 +409,7 @@
         <div>
           <div class="badges">
             <span class="badge-red">SMC | iSmart OEE BOX TESTBED</span>
-            <span class="badge-sync" id="syncBadge">พร้อมบันทึก</span>
+            <span class="badge-sync" id="syncBadge">Google Sheets: พร้อมบันทึก</span>
           </div>
           <h1>แบบฟอร์มตรวจสอบการทำงานกล่อง iSmart OEE</h1>
         </div>
@@ -418,7 +417,6 @@
       <div class="action-cell">
         <button class="btn" type="button" onclick="markAllOK()">เลือก "ปกติ" ทั้งหมด</button>
         <button class="btn" type="button" onclick="clearForm()">ล้างค่า</button>
-        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
       </div>
     </div>
 
@@ -464,7 +462,7 @@
         </div>
       </div>
       <div class="block-footer">
-        <span style="font-size:0.78rem; color:var(--muted);">* บันทึกเข้าแท็บ <strong>oee_box_qc</strong> </span>
+        <span style="font-size:0.78rem; color:var(--muted);">* บันทึกเข้าแท็บ <strong>oee_box_qc</strong></span>
         <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
       </div>
     </div>
@@ -905,5 +903,3 @@ loadHistory();
 </script>
 </body>
 </html>
-
-```
