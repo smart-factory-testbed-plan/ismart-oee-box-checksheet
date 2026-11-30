@@ -1,3 +1,14 @@
+ได้ค่ะ เพิ่มระบบค้นหาประวัติลงในโค้ดชุดนี้ให้เรียบร้อยแล้ว โดยคงส่วนที่แก้ไว้ในโค้ดล่าสุดของคุณทั้งหมด (เช่น ปุ่ม `บันทึกผล`, ข้อความ `* บันทึกเข้าแท็บ oee_box_qc`, ไม่มี `<p class="sub">`) และแก้ไขจุดเล็กน้อยตรงบรรทัด `- { box-sizing: border-box; ... }` ให้กลับมาเป็น `* { box-sizing: border-box; ... }` เพื่อให้ระยะขอบแสดงผลถูกต้องค่ะ
+
+### สิ่งที่เพิ่มเข้ามาในโค้ดชุดนี้
+
+* **ช่องค้นหาประวัติ (`#historySearch`)**: พิมพ์ค้นหารหัสกล่อง ชื่อผู้ตรวจ วันที่ ไฟทดสอบ หรือรายการที่ต้องแก้ไข/ติดตาม แล้วตารางจะกรองข้อมูลให้ทันที
+* **ปุ่มล้างคำค้น + ตัวนับจำนวนรายการ**: แสดงจำนวนรายการที่ค้นพบอยู่ข้างปุ่ม **รีเฟรชประวัติ**
+* **จัดรูปแบบวันที่**: แปลงวันที่รูปแบบ ISO (`2026-11-29T17:00:00.000Z`) ให้แสดงเป็นวันที่ไทย (`30/11/2569` หรือรูปแบบสั้นอ่านง่าย) ในตารางประวัติ
+
+### โค้ด `index.html` ทั้งก้อน
+
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -125,6 +136,7 @@
       padding: 8px 14px;
       cursor: pointer;
       transition: 0.15s;
+      white-space: nowrap;
     }
     .btn:hover { background: #26161d; border-color: #f87171; }
     .btn-primary {
@@ -339,11 +351,35 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
     .block-head h2 { font-size: 0.96rem; font-weight: 600; }
+
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      width: 240px;
+      height: 34px !important;
+      padding: 5px 10px !important;
+      font-size: 0.8rem !important;
+    }
+    @media (max-width: 640px) { .search-box { width: 100%; } }
+
+    .filter-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
 
     .sign-grid {
       display: grid;
@@ -367,6 +403,7 @@
     th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
     th { background: #190e13; color: #fecaca; font-weight: 600; }
     tr:hover td { background: rgba(220, 38, 38, 0.06); }
+    .empty-row { text-align: center; color: var(--muted); padding: 16px; }
   </style>
 </head>
 <body>
@@ -387,7 +424,6 @@
             <span class="badge-sync" id="syncBadge">Google Sheets: พร้อมบันทึก</span>
           </div>
           <h1>แบบฟอร์มตรวจสอบการทำงานกล่อง iSmart OEE</h1>
-      
         </div>
       </div>
       <div class="action-cell">
@@ -447,7 +483,18 @@
     <div class="bottom-block">
       <div class="block-head">
         <h2>ประวัติการบันทึกผลการตรวจสอบกล่อง iSmart OEE</h2>
-        <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
+        <div class="history-toolbar">
+          <input
+            type="text"
+            id="historySearch"
+            class="search-box"
+            placeholder="ค้นหารหัสกล่อง, ผู้ตรวจ, วันที่, หมายเหตุ..."
+            oninput="applyHistoryFilter()"
+          />
+          <button class="btn" type="button" onclick="clearSearch()">ล้างคำค้น</button>
+          <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
+          <span class="filter-count" id="historyCount">0 รายการ</span>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -537,6 +584,7 @@ const ALL_ITEMS = ALL_SECTIONS.flatMap(function(s) {
 });
 
 let answers = {};
+let allHistoryLogs = [];
 let metaDraft = {
   box_code: '',
   power_voltage: '',
@@ -725,7 +773,8 @@ async function submitChecksheet() {
   const localHistory = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
   localHistory.unshift(record);
   localStorage.setItem(LOCAL_KEY, JSON.stringify(localHistory));
-  renderHistory(localHistory);
+  allHistoryLogs = localHistory;
+  applyHistoryFilter();
 
   if (!OEE_BOX_GAS_URL.startsWith('https://script.google.com/')) {
     alert('บันทึกในเครื่องแล้วค่ะ');
@@ -752,6 +801,19 @@ async function submitChecksheet() {
   }
 }
 
+function formatDateCell(val) {
+  if (!val) return '-';
+  const str = String(val);
+  if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+    const d = new Date(str);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleDateString('th-TH', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+    return str.slice(0, 10);
+  }
+  return str;
+}
+
 function formatBurnin(r) {
   if (r.burnin_duration) return r.burnin_duration;
   if (r.burnin_start || r.burnin_end) return (r.burnin_start || '-') + ' → ' + (r.burnin_end || '-');
@@ -764,12 +826,59 @@ function getVoltageDisplay(r) {
   return '-';
 }
 
-function renderHistory(list) {
+function applyHistoryFilter() {
+  const qEl = document.getElementById('historySearch');
+  const q = (qEl ? qEl.value : '').trim().toLowerCase();
+
+  const filtered = (allHistoryLogs || []).filter(function(r) {
+    if (!q) return true;
+    const searchable = [
+      r.check_date,
+      formatDateCell(r.check_date),
+      r.box_code,
+      getVoltageDisplay(r),
+      r.inspector,
+      r.approver,
+      r.burnin_duration,
+      r.burnin_start,
+      r.burnin_end,
+      r.remark
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return searchable.indexOf(q) !== -1;
+  });
+
+  renderHistory(filtered, q.length > 0);
+}
+
+function clearSearch() {
+  const qEl = document.getElementById('historySearch');
+  if (qEl) qEl.value = '';
+  applyHistoryFilter();
+}
+
+function renderHistory(list, isFiltered) {
   const tbody = document.getElementById('historyBody');
-  tbody.innerHTML = (list || []).map(function(r) {
+  const countEl = document.getElementById('historyCount');
+  const rows = list || [];
+
+  if (countEl) {
+    countEl.textContent = isFiltered
+      ? 'พบ ' + rows.length + ' / ' + (allHistoryLogs || []).length + ' รายการ'
+      : rows.length + ' รายการ';
+  }
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty-row">ไม่พบประวัติที่ตรงกับคำค้นหา</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(function(r) {
     return (
       '<tr>' +
-        '<td>' + (r.check_date || '-') + '</td>' +
+        '<td>' + formatDateCell(r.check_date) + '</td>' +
         '<td><strong>' + (r.box_code || '-') + '</strong></td>' +
         '<td>' + getVoltageDisplay(r) + '</td>' +
         '<td>' + (r.inspector || '-') + '</td>' +
@@ -785,13 +894,16 @@ function renderHistory(list) {
 
 async function loadHistory() {
   const localHistory = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-  renderHistory(localHistory);
+  allHistoryLogs = localHistory;
+  applyHistoryFilter();
+
   if (!OEE_BOX_GAS_URL.startsWith('https://script.google.com/')) return;
   try {
     const res = await fetch(OEE_BOX_GAS_URL + '?t=' + Date.now(), { cache: 'no-store' });
     const data = await res.json();
     if (data && Array.isArray(data.logs) && data.logs.length > 0) {
-      renderHistory(data.logs);
+      allHistoryLogs = data.logs;
+      applyHistoryFilter();
     }
   } catch (err) {
     console.error('โหลดประวัติไม่สำเร็จ:', err);
@@ -804,3 +916,5 @@ loadHistory();
 </script>
 </body>
 </html>
+
+```
