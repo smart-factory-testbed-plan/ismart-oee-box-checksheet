@@ -10,14 +10,12 @@
       --bg-void: #090708;
       --bg-surface: #110c0e;
       --bg-card: #161013;
-      --bg-row: #1b1317;
       --bg-row-hover: #24171d;
       --line: #361d24;
       --line-bright: #5c2733;
       --red: #dc2626;
       --red-bright: #ef4444;
       --red-glow: rgba(220, 38, 38, 0.22);
-      --blue-accent: #1d4ed8;
       --green: #10b981;
       --text: #f8fafc;
       --muted: #a1a1aa;
@@ -45,7 +43,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
-    /* Matrix / Pattern Strip */
     .pattern-band {
       height: 44px;
       border-bottom: 1px solid var(--line);
@@ -66,7 +63,6 @@
       white-space: nowrap;
     }
 
-    /* Top Grid Header */
     .top-grid {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -150,7 +146,6 @@
     }
     .btn-primary:hover { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
 
-    /* Meta + KPI Grid */
     .meta-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.85fr 1fr 1.15fr;
@@ -207,11 +202,7 @@
     .kpi-box.ok .v { color: #34d399; }
     .kpi-box.ng .v { color: #f87171; }
 
-    /* Sequential Stack 1 -> 6 */
-    .sections-stack {
-      display: flex;
-      flex-direction: column;
-    }
+    .sections-stack { display: flex; flex-direction: column; }
 
     .sec-block {
       border-bottom: 1px solid var(--line-bright);
@@ -339,7 +330,6 @@
     }
     .burnin-cell:last-child { border-right: none; }
 
-    /* Bottom Panels */
     .bottom-block {
       padding: 16px 18px;
       border-bottom: 1px solid var(--line-bright);
