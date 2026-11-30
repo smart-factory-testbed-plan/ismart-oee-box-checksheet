@@ -9,13 +9,13 @@
     :root {
       --bg-void: #090708;
       --bg-surface: #110c0e;
-      --bg-card: #161013;
-      --bg-row-hover: #24171d;
-      --line: #361d24;
-      --line-bright: #5c2733;
+      --bg-card: #151012;
+      --bg-row-hover: #21151a;
+      --line: #2d1920;
+      --line-bright: #52232e;
       --red: #dc2626;
       --red-bright: #ef4444;
-      --red-glow: rgba(220, 38, 38, 0.22);
+      --red-glow: rgba(220, 38, 38, 0.2);
       --green: #10b981;
       --text: #f8fafc;
       --muted: #a1a1aa;
@@ -30,44 +30,38 @@
       padding: 20px;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(rgba(220, 38, 38, 0.16) 1px, transparent 1px),
-        linear-gradient(135deg, rgba(153, 27, 27, 0.16) 0%, rgba(9, 7, 8, 0.96) 45%, rgba(15, 23, 42, 0.45) 100%);
-      background-size: 16px 16px, 100% 100%;
+        radial-gradient(rgba(220, 38, 38, 0.12) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(127, 29, 29, 0.12) 0%, rgba(9, 7, 8, 0.96) 50%, rgba(15, 23, 42, 0.35) 100%);
+      background-size: 18px 18px, 100% 100%;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       border: 1px solid var(--line-bright);
-      background: rgba(13, 9, 11, 0.92);
+      background: rgba(13, 9, 11, 0.94);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .pattern-band {
-      height: 44px;
+      height: 36px;
       border-bottom: 1px solid var(--line);
-      background-color: #0e080a;
-      background-image:
-        radial-gradient(circle, rgba(239, 68, 68, 0.35) 1.2px, transparent 1.2px),
-        repeating-linear-gradient(90deg, rgba(220, 38, 38, 0.06) 0px, rgba(220, 38, 38, 0.06) 1px, transparent 1px, transparent 28px);
-      background-size: 8px 8px, 28px 100%;
+      background: #0d080a;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      color: rgba(248, 113, 113, 0.55);
-      overflow: hidden;
-      white-space: nowrap;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: rgba(248, 113, 113, 0.5);
     }
 
     .top-grid {
       display: grid;
       grid-template-columns: 1fr auto;
       border-bottom: 1px solid var(--line-bright);
-      background: linear-gradient(90deg, rgba(127, 29, 29, 0.28) 0%, #140d11 55%, rgba(30, 58, 138, 0.18) 100%);
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.2) 0%, #140d11 65%);
     }
     @media (max-width: 860px) { .top-grid { grid-template-columns: 1fr; } }
 
@@ -95,14 +89,12 @@
 
     .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
     .badge-red {
-      background: rgba(220, 38, 38, 0.22);
+      background: rgba(220, 38, 38, 0.2);
       border: 1px solid var(--red-bright);
       color: #fca5a5;
       font-size: 0.7rem;
       font-weight: 600;
       padding: 2px 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
     .badge-sync {
       background: #171115;
@@ -112,7 +104,7 @@
       padding: 2px 8px;
     }
 
-    h1 { font-size: 1.28rem; font-weight: 700; }
+    h1 { font-size: 1.25rem; font-weight: 700; }
     .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .action-cell {
@@ -121,8 +113,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background-image: radial-gradient(rgba(239, 68, 68, 0.14) 1px, transparent 1px);
-      background-size: 10px 10px;
     }
 
     .btn {
@@ -142,7 +132,7 @@
       border-color: #f87171;
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 0 18px var(--red-glow);
+      box-shadow: 0 0 16px var(--red-glow);
     }
     .btn-primary:hover { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
 
@@ -167,7 +157,6 @@
       font-size: 0.73rem;
       color: var(--muted);
       margin-bottom: 6px;
-      font-weight: 500;
     }
     input[type="text"], input[type="date"], textarea {
       width: 100%;
@@ -210,12 +199,9 @@
     }
 
     .sec-head {
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-bottom: 1px solid var(--line-bright);
-      background:
-        linear-gradient(90deg, rgba(220, 38, 38, 0.22) 0%, rgba(24, 15, 19, 0.95) 55%, rgba(29, 78, 216, 0.14) 100%),
-        radial-gradient(rgba(248, 113, 113, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 10px 10px;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.18) 0%, #170f13 65%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -237,7 +223,6 @@
       font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 8px;
-      border: 1px solid #f87171;
     }
 
     .sec-count {
@@ -248,79 +233,31 @@
       padding: 2px 9px;
     }
 
-    .item-card {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      transition: background 0.12s;
-    }
-    .item-card:last-child { border-bottom: none; }
-    .item-card:hover { background: var(--bg-row-hover); }
-
-    .item-top {
+    .item-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
       flex-wrap: wrap;
     }
+    .item-row:last-child { border-bottom: none; }
+    .item-row:hover { background: var(--bg-row-hover); }
 
-    .item-title-group {
+    .item-label {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
       flex: 1 1 420px;
     }
 
-    .item-seq {
+    .item-no {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #fca5a5;
-      background: #1a0c10;
-      border: 1px solid var(--line-bright);
-      padding: 2px 7px;
-    }
-
-    .item-name { font-weight: 600; font-size: 0.92rem; }
-
-    .ref-tag {
-      font-size: 0.72rem;
-      color: #d4d4d8;
-      background: #140f12;
-      border: 1px solid var(--line);
-      padding: 2px 8px;
-    }
-
-    .item-guide-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-    @media (max-width: 780px) { .item-guide-grid { grid-template-columns: 1fr; } }
-
-    .guide-box {
-      background: #0c080a;
-      border: 1px solid var(--line);
-      padding: 7px 10px;
-      line-height: 1.45;
-    }
-    .guide-box strong { color: #e4e4e7; font-weight: 600; }
-
-    .item-action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    @media (max-width: 780px) { .item-action-grid { grid-template-columns: 1fr; } }
-
-    .item-action-grid input {
-      height: 32px;
-      font-size: 0.8rem;
-      padding: 4px 9px;
+      min-width: 24px;
     }
 
     .item-controls {
@@ -328,6 +265,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-left: auto;
     }
 
     .inline-input-wrap {
@@ -344,7 +282,7 @@
       white-space: nowrap;
     }
     .inline-input-wrap input {
-      width: 130px;
+      width: 120px;
       height: 28px;
       padding: 3px 8px;
       font-size: 0.8rem;
@@ -434,8 +372,8 @@
 <body>
   <div class="container">
     <div class="pattern-band" aria-hidden="true">
-      <span>// CLONE_AND_QC_ISMART_OEE // BOX_INSPECTION_PROTOCOL</span>
-      <span>010101 // BURN_IN // MODBUS_TCP_RTU // 010101</span>
+      <span>// ISMART_OEE_BOX_QC // CHECKSHEET</span>
+      <span>TAB: oee_box_qc_logs</span>
     </div>
 
     <div class="top-grid">
@@ -446,10 +384,10 @@
         <div>
           <div class="badges">
             <span class="badge-red">SMC | iSmart OEE BOX TESTBED</span>
-            <span class="badge-sync" id="syncBadge">พร้อมบันทึก</span>
+            <span class="badge-sync" id="syncBadge">Google Sheets: พร้อมบันทึก</span>
           </div>
           <h1>แบบฟอร์มตรวจสอบการทำงานกล่อง iSmart OEE</h1>
-        
+      
         </div>
       </div>
       <div class="action-cell">
@@ -462,7 +400,7 @@
     <div class="meta-grid">
       <div class="meta-cell field">
         <label for="boxCode">หมายเลข/รหัสกล่อง</label>
-        <input type="text" id="boxCode" placeholder="ระบุหมายเลขหรือรหัสกล่อง iSmart OEE">
+        <input type="text" id="boxCode" placeholder="ระบุหมายเลขหรือรหัสกล่อง">
       </div>
       <div class="meta-cell field">
         <label for="checkDate">วันที่ตรวจสอบ</label>
@@ -487,9 +425,9 @@
     <div class="bottom-block">
       <div class="block-head">
         <h2>รายการที่ต้องแก้ไข/ติดตาม และผู้รับผิดชอบ</h2>
-        <span style="font-size:0.76rem; color:var(--muted);">กรอกรายละเอียดเมื่อพบรายการไม่ผ่านหรือมีการติดตามผล</span>
+        <span style="font-size:0.76rem; color:var(--muted);">กรอกเมื่อพบรายการไม่ผ่านหรือมีจุดติดตาม</span>
       </div>
-      <textarea id="remark" rows="2" placeholder="บันทึกรายการที่ต้องแก้ไข/ติดตาม ปัญหา และแนวทางแก้ไข..."></textarea>
+      <textarea id="remark" rows="2" placeholder="ระบุรายละเอียดปัญหา / แนวทางแก้ไข / ผู้รับผิดชอบ..."></textarea>
       <div class="sign-grid">
         <div class="field">
           <label for="signerInspector">ลงชื่อผู้ตรวจสอบ</label>
@@ -501,14 +439,14 @@
         </div>
       </div>
       <div class="block-footer">
-        <span style="font-size:0.78rem; color:var(--muted);">* ข้อมูลจะถูกบันทึกไปที่ <strong>oee_box_qc</strong> อัตโนมัติ</span>
-        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผลลง Google Sheets</button>
+        <span style="font-size:0.78rem; color:var(--muted);">* บันทึกเข้าแท็บ <strong>oee_box_qc</strong> </span>
+        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
       </div>
     </div>
 
     <div class="bottom-block">
       <div class="block-head">
-        <h2>ประวัติการบันทึกผลการตรวจสอบกล่อง iSmart OEE (Equipment Inspection Record)</h2>
+        <h2>ประวัติการบันทึกผลการตรวจสอบกล่อง iSmart OEE</h2>
         <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
       </div>
       <div class="table-wrap">
@@ -541,136 +479,45 @@ const ALL_SECTIONS = [
     idx: 0, num: '1',
     title: 'การจ่ายไฟและการแสดงผล',
     items: [
-      {
-        seq: 1,
-        name: 'แหล่งจ่ายไฟและการเริ่มทำงาน',
-        method: 'จ่ายไฟให้กล่องตามช่วงแรงดันที่ระบุในเอกสาร QC (9–24 VDC) แล้วสังเกตการเริ่มทำงาน',
-        expected: 'กล่องเริ่มทำงานและเข้าสู่หน้าระบบได้',
-        ref: 'หน้า 15',
-        hasVoltage: true
-      },
-      {
-        seq: 2,
-        name: 'Local Dashboard ผ่าน Micro HDMI',
-        method: 'เชื่อมต่อจอ Monitor ด้วยสาย Micro HDMI to HDMI และเชื่อมต่อ USB ตามการทดสอบในเอกสาร',
-        expected: 'แสดงผล Local Dashboard บนจอได้',
-        ref: 'หน้า 13–15'
-      }
+      { seq: 1, name: 'แหล่งจ่ายไฟและการเริ่มทำงาน (9–24 VDC)', hasVoltage: true },
+      { seq: 2, name: 'Local Dashboard ผ่าน Micro HDMI' }
     ]
   },
   {
     idx: 1, num: '2',
     title: 'การเชื่อมต่อเครือข่ายและ Dashboard',
     items: [
-      {
-        seq: 3,
-        name: 'LAN',
-        method: 'เชื่อมต่อสาย LAN และตรวจสอบไฟ LED ที่พอร์ต/สถานะ LAN',
-        expected: 'ไฟ LED แสดงสีเขียว และคงค่า Default ตามคู่มือ',
-        ref: 'หน้า 16–17'
-      },
-      {
-        seq: 4,
-        name: 'Wi-Fi',
-        method: 'เข้าเมนู Network Page เลือก Wi-Fi กด Set เพื่อตั้งค่า จากนั้นกด Save และรอสถานะการเชื่อมต่อ',
-        expected: 'ไฟ LED แสดงสีเขียวเมื่อเชื่อมต่อสำเร็จ',
-        ref: 'หน้า 16–17'
-      },
-      {
-        seq: 5,
-        name: 'Remote Local Dashboard และ Grafana Dashboard',
-        method: 'เชื่อมต่อผ่าน LAN แล้วทดสอบเข้า Local Dashboard ที่พอร์ต 1880 และ Grafana ที่พอร์ต 3000 ตามที่กำหนดในเอกสาร',
-        expected: 'สามารถเข้าถึง Dashboard ทั้งสองระบบได้',
-        ref: 'หน้า 20–22'
-      },
-      {
-        seq: 6,
-        name: 'การเปิด–ปิด Grafana Dashboard',
-        method: 'ทดสอบเปิดการแสดง Grafana Dashboard จากเมนู Config และปิดการแสดงผลหลังทดสอบ',
-        expected: 'เปิด/ปิดได้ และปิดการแสดงผล Grafana หลังการทดสอบทุกครั้ง',
-        ref: 'หน้า 22'
-      }
+      { seq: 3, name: 'LAN (ไฟ LED สีเขียว / ค่า Default)' },
+      { seq: 4, name: 'Wi-Fi (ตั้งค่าและเชื่อมต่อสำเร็จ)' },
+      { seq: 5, name: 'Remote Local Dashboard (พอร์ต 1880) และ Grafana Dashboard (พอร์ต 3000)' },
+      { seq: 6, name: 'การเปิด–ปิด Grafana Dashboard' }
     ]
   },
   {
     idx: 2, num: '3',
     title: 'Firmware และการรับส่งข้อมูล',
     items: [
-      {
-        seq: 7,
-        name: 'สถานะ Firmware',
-        method: 'ตรวจสอบเวอร์ชัน Firmware ที่แสดงในระบบ หากจำเป็นต้อง Update ให้ตรวจว่ามี Firmware ใหม่และมีการเชื่อมต่ออินเทอร์เน็ตภายนอกก่อน',
-        expected: 'แสดงเวอร์ชันปัจจุบัน; เมื่อ Update ต้องแสดงขั้นตอน Download Firmware, Update Modules และ Reboot Dashboard',
-        ref: 'หน้า 18–19'
-      },
-      {
-        seq: 8,
-        name: 'FTP Connection',
-        method: 'ใช้โปรแกรม FileZilla ทดสอบเชื่อมต่อด้วย Host เป็น IP Address ของกล่อง และ Port 21 โดยใช้บัญชีที่ได้รับอนุญาต',
-        expected: 'เชื่อมต่อได้และพบโฟลเดอร์ /ftp_data',
-        ref: 'หน้า 23–24'
-      }
+      { seq: 7, name: 'สถานะ Firmware (เวอร์ชัน / การอัปเดตและรีบูต)' },
+      { seq: 8, name: 'FTP Connection (เชื่อมต่อและพบโฟลเดอร์ /ftp_data)' }
     ]
   },
   {
     idx: 3, num: '4',
     title: 'การทดสอบ Sensor Input และสัญญาณ',
     items: [
-      {
-        seq: 9,
-        name: 'การสื่อสารกับ Arduino ผ่าน RS232',
-        method: 'เชื่อมต่อ Arduino ผ่าน USB ตรวจสอบ COM Port ใน Device Manager แล้วเปิด PuTTY แบบ Serial ตั้ง Speed 9600',
-        expected: 'โปรแกรม PuTTY แสดงข้อความจากบอร์ด Arduino',
-        ref: 'หน้า 25–29'
-      },
-      {
-        seq: 10,
-        name: 'ไฟแสดงสถานะ DI',
-        method: 'เข้าเมนู Connection และทดสอบ LED Input ตามขั้นตอนในเอกสาร โดยกดปุ่ม 1–9 รวมถึงปุ่ม - และ +; ทดสอบ Off Sensor และกด Reset ตามขั้นตอน',
-        expected: 'LED ของช่องอินพุตตอบสนองตามการกด/สถานะที่ทดสอบ',
-        ref: 'หน้า 30–31'
-      },
-      {
-        seq: 11,
-        name: 'สถานะเครื่องจักรและ Event',
-        method: 'จำลองสัญญาณ On/Off, Running, Minor Stop, Break Down และ Break จาก Arduino/โปรแกรมจำลอง แล้วตรวจ Event Report',
-        expected: 'สถานะเปลี่ยนตามคำสั่ง และ Event Report แสดงเหตุการณ์ที่ทดสอบ',
-        ref: 'หน้า 32–37'
-      },
-      {
-        seq: 12,
-        name: 'ข้อมูล Product OK/NG และปุ่ม INP6–INP9',
-        method: 'ทดสอบสัญญาณ Product OK, Product NG และ Button Input INP6, INP7, INP8, INP9 ตามลำดับการทดสอบ',
-        expected: 'กล่องรับสัญญาณและแสดงผล/บันทึกข้อมูลตามอินพุตที่ทดสอบ',
-        ref: 'หน้า 25–26, 36–37'
-      }
+      { seq: 9, name: 'การสื่อสารกับ Arduino ผ่าน RS232 (COM Port / Speed 9600)' },
+      { seq: 10, name: 'ไฟแสดงสถานะ DI (ปุ่ม 1–9, -, +, Off Sensor, Reset)' },
+      { seq: 11, name: 'สถานะเครื่องจักรและ Event (On/Off, Running, Minor Stop, Break Down, Break)' },
+      { seq: 12, name: 'ข้อมูล Product OK/NG และปุ่ม INP6–INP9' }
     ]
   },
   {
     idx: 4, num: '5',
     title: 'การสื่อสาร Modbus และการปิดระบบ',
     items: [
-      {
-        seq: 13,
-        name: 'Modbus TCP',
-        method: 'เข้าเมนู Connection ตั้งค่า ModbusTCP ตาม Workspace QC_ModbusTCP.msw และทดสอบ On Connection',
-        expected: 'สถานะการเชื่อมต่อแสดงสีเขียวเมื่อปกติ และสีแดงเมื่อผิดปกติ',
-        ref: 'หน้า 38–40'
-      },
-      {
-        seq: 14,
-        name: 'Modbus RS485',
-        method: 'เข้าเมนู Connection ตั้งค่า ModbusRS485 ตาม Workspace QC_ModbusRS485.msw และทดสอบ On Connection',
-        expected: 'สถานะการเชื่อมต่อแสดงสีเขียวเมื่อปกติ และสีแดงเมื่อผิดปกติ',
-        ref: 'หน้า 38–41'
-      },
-      {
-        seq: 15,
-        name: 'การปิดกล่อง iSmart OEE',
-        method: 'ดำเนินการ Shutdown ผ่านเมนู Power ตามขั้นตอนในเอกสาร',
-        expected: 'ระบบปิดการทำงานตามขั้นตอน',
-        ref: 'หน้า 42'
-      }
+      { seq: 13, name: 'Modbus TCP (QC_ModbusTCP.msw)' },
+      { seq: 14, name: 'Modbus RS485 (QC_ModbusRS485.msw)' },
+      { seq: 15, name: 'การปิดกล่อง iSmart OEE (Shutdown ผ่านเมนู Power)' }
     ]
   },
   {
@@ -678,13 +525,7 @@ const ALL_SECTIONS = [
     title: 'การทดสอบการทำงานต่อเนื่อง (Burn-in Test)',
     hasBurnin: true,
     items: [
-      {
-        seq: 17,
-        name: 'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง',
-        method: 'ทดสอบจ่ายไฟและเปิดใช้งานกล่อง iSmart OEE ต่อเนื่อง',
-        expected: 'บันทึกวันและเวลาเริ่มต้น/สิ้นสุด ตรวจสอบสถานะการทำงานเป็นระยะ รวมถึงการเชื่อมต่อ Dashboard การรับข้อมูล',
-        ref: 'Burn-in'
-      }
+      { seq: 17, name: 'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง' }
     ]
   }
 ];
@@ -696,8 +537,6 @@ const ALL_ITEMS = ALL_SECTIONS.flatMap(function(s) {
 });
 
 let answers = {};
-let issueDetails = {};
-let fixActions = {};
 let metaDraft = {
   box_code: '',
   power_voltage: '',
@@ -726,13 +565,6 @@ function syncFromDOM() {
     const el = document.getElementById(pair[0]);
     if (el) metaDraft[pair[1]] = el.value;
   });
-
-  ALL_ITEMS.forEach(function(item) {
-    const issueEl = document.getElementById('issue_' + item.key);
-    const fixEl = document.getElementById('fix_' + item.key);
-    if (issueEl) issueDetails[item.key] = issueEl.value;
-    if (fixEl) fixActions[item.key] = fixEl.value;
-  });
 }
 
 function restoreToDOM() {
@@ -751,13 +583,6 @@ function restoreToDOM() {
     const el = document.getElementById(pair[0]);
     if (el) el.value = metaDraft[pair[1]];
   });
-
-  ALL_ITEMS.forEach(function(item) {
-    const issueEl = document.getElementById('issue_' + item.key);
-    const fixEl = document.getElementById('fix_' + item.key);
-    if (issueEl) issueEl.value = issueDetails[item.key] || '';
-    if (fixEl) fixEl.value = fixActions[item.key] || '';
-  });
 }
 
 function renderSections() {
@@ -766,13 +591,13 @@ function renderSections() {
   if (!stack) return;
 
   stack.innerHTML = ALL_SECTIONS.map(function(sec) {
-    const cardsHtml = sec.items.map(function(item, iIdx) {
+    const rowsHtml = sec.items.map(function(item, iIdx) {
       const key = sec.idx + '_' + iIdx;
       const val = answers[key] || '';
       const extraInput = item.hasVoltage
         ? '<div class="inline-input-wrap">' +
             '<label for="powerVoltage">ไฟทดสอบ:</label>' +
-            '<input type="text" id="powerVoltage" list="voltagePresets" placeholder="เช่น 24 V / 12 V">' +
+            '<input type="text" id="powerVoltage" list="voltagePresets" placeholder="24 V / 12 V">' +
             '<datalist id="voltagePresets">' +
               '<option value="24 VDC">' +
               '<option value="12 VDC">' +
@@ -782,28 +607,17 @@ function renderSections() {
         : '';
 
       return (
-        '<div class="item-card">' +
-          '<div class="item-top">' +
-            '<div class="item-title-group">' +
-              '<span class="item-seq">#' + item.seq + '</span>' +
-              '<span class="item-name">' + item.name + '</span>' +
-              '<span class="ref-tag">อ้างอิง: ' + item.ref + '</span>' +
-            '</div>' +
-            '<div class="item-controls">' +
-              extraInput +
-              '<div class="choice-group">' +
-                '<button type="button" class="choice-btn ok ' + (val === 'ปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ปกติ\')">ปกติ (OK)</button>' +
-                '<button type="button" class="choice-btn ng ' + (val === 'ผิดปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ผิดปกติ\')">ผิดปกติ (NG)</button>' +
-              '</div>' +
-            '</div>' +
+        '<div class="item-row">' +
+          '<div class="item-label">' +
+            '<span class="item-no">' + item.seq + '.</span>' +
+            '<span>' + item.name + '</span>' +
           '</div>' +
-          '<div class="item-guide-grid">' +
-            '<div class="guide-box"><strong>วิธีตรวจ:</strong> ' + item.method + '</div>' +
-            '<div class="guide-box"><strong>เกณฑ์/ผลที่ควรพบ:</strong> ' + item.expected + '</div>' +
-          '</div>' +
-          '<div class="item-action-grid">' +
-            '<input type="text" id="issue_' + key + '" placeholder="รายละเอียดปัญหา/สิ่งที่พบ...">' +
-            '<input type="text" id="fix_' + key + '" placeholder="การแก้ไข/ดำเนินการ...">' +
+          '<div class="item-controls">' +
+            extraInput +
+            '<div class="choice-group">' +
+              '<button type="button" class="choice-btn ok ' + (val === 'ปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ปกติ\')">ปกติ</button>' +
+              '<button type="button" class="choice-btn ng ' + (val === 'ผิดปกติ' ? 'active' : '') + '" onclick="setChoice(\'' + key + '\', \'ผิดปกติ\')">ผิดปกติ</button>' +
+            '</div>' +
           '</div>' +
         '</div>'
       );
@@ -835,7 +649,7 @@ function renderSections() {
           '</div>' +
           '<span class="sec-count">' + sec.items.length + ' รายการ</span>' +
         '</div>' +
-        cardsHtml +
+        rowsHtml +
         burninHtml +
       '</div>'
     );
@@ -857,8 +671,6 @@ function markAllOK() {
 
 function clearForm() {
   answers = {};
-  issueDetails = {};
-  fixActions = {};
   metaDraft = {
     box_code: '',
     power_voltage: '',
@@ -893,18 +705,6 @@ async function submitChecksheet() {
 
   const detailPayload = Object.assign({}, answers);
   if (voltageVal) detailPayload.power_voltage = voltageVal;
-  detailPayload.issues = issueDetails;
-  detailPayload.fixes = fixActions;
-
-  const collectedNotes = [];
-  ALL_ITEMS.forEach(function(item) {
-    const issue = (issueDetails[item.key] || '').trim();
-    const fix = (fixActions[item.key] || '').trim();
-    if (issue || fix) {
-      collectedNotes.push('#' + item.seq + ' ' + item.name + (issue ? ' [พบ: ' + issue + ']' : '') + (fix ? ' [แก้: ' + fix + ']' : ''));
-    }
-  });
-  const combinedRemark = [metaDraft.remark.trim(), collectedNotes.join(' | ')].filter(Boolean).join(' ; ') || '-';
 
   const record = {
     check_date: document.getElementById('checkDate').value,
@@ -918,7 +718,7 @@ async function submitChecksheet() {
     total_items: ALL_ITEMS.length,
     ok_count: okCount,
     ng_count: ngCount,
-    remark: combinedRemark,
+    remark: metaDraft.remark.trim() || '-',
     detail: detailPayload
   };
 
