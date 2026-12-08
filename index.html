@@ -129,6 +129,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
     .btn:hover { background: #26161d; border-color: #f87171; }
     .btn-primary {
@@ -139,6 +140,21 @@
       box-shadow: 0 0 16px var(--red-glow);
     }
     .btn-primary:hover { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
+    .btn-print {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+    .btn-print:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.74rem;
+    }
 
     .meta-grid {
       display: grid;
@@ -396,6 +412,221 @@
     th { background: #190e13; color: #fecaca; font-weight: 600; }
     tr:hover td { background: rgba(220, 38, 38, 0.06); }
     .empty-row { text-align: center; color: var(--muted); padding: 16px; }
+
+    /* =========================================================
+       PRINT SHEET (A4 QC INSPECTION CERTIFICATE)
+       ========================================================= */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .container {
+        display: none !important;
+      }
+
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        font-family: 'Prompt', sans-serif;
+        color: #111827;
+        font-size: 10.5pt;
+        line-height: 1.35;
+      }
+
+      .p-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1.5px solid #111827;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+
+      .p-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .p-brand img {
+        height: 36px;
+        width: auto;
+      }
+
+      .p-title-box h2 {
+        font-size: 13pt;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 2px;
+      }
+
+      .p-title-box p {
+        font-size: 8.5pt;
+        color: #4b5563;
+      }
+
+      .p-stamp {
+        border: 2px solid #059669;
+        color: #059669;
+        padding: 5px 12px;
+        text-align: center;
+        font-weight: 700;
+        border-radius: 4px;
+        min-width: 125px;
+      }
+
+      .p-stamp.ng {
+        border-color: #dc2626;
+        color: #dc2626;
+      }
+
+      .p-stamp.pending {
+        border-color: #d97706;
+        color: #d97706;
+      }
+
+      .p-stamp .st-main {
+        font-size: 12pt;
+        letter-spacing: 0.5px;
+        display: block;
+      }
+
+      .p-stamp .st-sub {
+        font-size: 7.5pt;
+        font-weight: 500;
+        display: block;
+      }
+
+      .p-meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+        font-size: 9pt;
+      }
+
+      .p-meta-table td {
+        border: 1px solid #374151;
+        padding: 5px 8px;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      .p-meta-label {
+        font-weight: 600;
+        background: #f3f4f6 !important;
+        width: 17%;
+        color: #1f2937 !important;
+      }
+
+      .p-meta-val {
+        width: 33%;
+      }
+
+      .p-check-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.8pt;
+        margin-bottom: 10px;
+      }
+
+      .p-check-table th {
+        background: #1f2937 !important;
+        color: #ffffff !important;
+        border: 1px solid #111827;
+        padding: 5px 8px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .p-check-table td {
+        border: 1px solid #4b5563;
+        padding: 4px 8px;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      .p-sec-row td {
+        background: #e5e7eb !important;
+        font-weight: 700;
+        color: #111827 !important;
+        padding: 4px 8px;
+      }
+
+      .p-center {
+        text-align: center !important;
+      }
+
+      .p-mark-ok {
+        font-weight: 700;
+        color: #059669 !important;
+      }
+
+      .p-mark-ng {
+        font-weight: 700;
+        color: #dc2626 !important;
+      }
+
+      .p-burnin-note {
+        font-size: 8.5pt;
+        border: 1px solid #4b5563;
+        background: #f9fafb !important;
+        padding: 6px 10px;
+        margin-bottom: 10px;
+      }
+
+      .p-remark-box {
+        border: 1px solid #4b5563;
+        padding: 6px 10px;
+        min-height: 46px;
+        margin-bottom: 12px;
+        font-size: 8.8pt;
+      }
+
+      .p-sign-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 8px;
+      }
+
+      .p-sign-box {
+        border: 1px solid #4b5563;
+        padding: 8px 12px;
+        text-align: center;
+        font-size: 8.8pt;
+      }
+
+      .p-sign-line {
+        margin: 22px auto 4px;
+        width: 75%;
+        border-bottom: 1px dotted #111827;
+      }
+
+      .p-footer-note {
+        margin-top: 8px;
+        font-size: 7.5pt;
+        color: #6b7280;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 <body>
@@ -420,6 +651,7 @@
       </div>
       <div class="action-cell">
         <a class="btn btn-primary" href="https://smart-factory-testbed-plan.github.io/testbed-inspection-portal/">หน้า Home</a>
+        <button class="btn btn-print" type="button" onclick="printCurrentForm()">🖨️ พิมพ์ใบ QC</button>
         <button class="btn" type="button" onclick="markAllOK()">เลือก "ปกติ" ทั้งหมด</button>
         <button class="btn" type="button" onclick="clearForm()">ล้างค่า</button>
       </div>
@@ -468,7 +700,10 @@
       </div>
       <div class="block-footer">
         <span style="font-size:0.78rem; color:var(--muted);">* บันทึกเข้าแท็บ <strong>oee_box_qc</strong></span>
-        <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-print" type="button" onclick="printCurrentForm()">🖨️ พิมพ์ใบ QC (PDF)</button>
+          <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
+        </div>
       </div>
     </div>
 
@@ -501,6 +736,7 @@
               <th>ไม่ผ่าน</th>
               <th>Burn-in</th>
               <th>รายการที่ต้องแก้ไข/ติดตาม</th>
+              <th style="text-align:center;">เอกสาร</th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -508,6 +744,9 @@
       </div>
     </div>
   </div>
+
+  <!-- พื้นที่สำหรับแสดงผลตอนสั่ง Print / Export PDF -->
+  <div id="printSheet"></div>
 
 <script>
 const OEE_BOX_GAS_URL = 'https://script.google.com/macros/s/AKfycbwdp2q6aVfODW-K6XyL9OK2y5be4FTU4XjdEvS83oCo0--WP72Zgg2MuY4G-g2Jtloz/exec';
@@ -577,6 +816,7 @@ const ALL_ITEMS = ALL_SECTIONS.flatMap(function(s) {
 
 let answers = {};
 let allHistoryLogs = [];
+let currentFilteredLogs = [];
 let metaDraft = {
   box_code: '',
   power_voltage: '',
@@ -588,6 +828,15 @@ let metaDraft = {
   burnin_duration: '',
   remark: ''
 };
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function syncFromDOM() {
   const mapIds = [
@@ -735,7 +984,7 @@ function updateSummary() {
   document.getElementById('sumNg').textContent = ngCount;
 }
 
-async function submitChecksheet() {
+function buildCurrentRecord() {
   syncFromDOM();
   const vals = Object.values(answers);
   const okCount = vals.filter(function(v) { return v === 'ปกติ'; }).length;
@@ -746,7 +995,7 @@ async function submitChecksheet() {
   const detailPayload = Object.assign({}, answers);
   if (voltageVal) detailPayload.power_voltage = voltageVal;
 
-  const record = {
+  return {
     check_date: document.getElementById('checkDate').value,
     box_code: metaDraft.box_code.trim() || '-',
     power_voltage: voltageVal || '-',
@@ -761,6 +1010,10 @@ async function submitChecksheet() {
     remark: metaDraft.remark.trim() || '-',
     detail: detailPayload
   };
+}
+
+async function submitChecksheet() {
+  const record = buildCurrentRecord();
 
   const localHistory = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
   localHistory.unshift(record);
@@ -793,6 +1046,190 @@ async function submitChecksheet() {
   }
 }
 
+/* =========================================================
+   PRINT / PDF EXPORT FUNCTIONS
+   ========================================================= */
+function parseDetailObject(rawDetail) {
+  if (!rawDetail) return {};
+  if (typeof rawDetail === 'object') return rawDetail;
+  if (typeof rawDetail === 'string') {
+    try {
+      const parsed = JSON.parse(rawDetail);
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  return {};
+}
+
+function generatePrintSheetHTML(record) {
+  const detail = parseDetailObject(record.detail);
+  const total = record.total_items != null ? Number(record.total_items) : ALL_ITEMS.length;
+  const okCount = record.ok_count != null ? Number(record.ok_count) : 0;
+  const ngCount = record.ng_count != null ? Number(record.ng_count) : 0;
+  const voltage = getVoltageDisplay(record);
+
+  let stampClass = 'p-stamp';
+  let stampMain = 'QC PASSED';
+  let stampSub = 'ผ่านการตรวจสอบ (' + okCount + '/' + total + ')';
+
+  if (ngCount > 0) {
+    stampClass = 'p-stamp ng';
+    stampMain = 'QC FAILED';
+    stampSub = 'พบรายการไม่ผ่าน (' + ngCount + ' รายการ)';
+  } else if (okCount === 0) {
+    stampClass = 'p-stamp pending';
+    stampMain = 'INSPECTION';
+    stampSub = 'แบบบันทึกผลการตรวจสอบ';
+  }
+
+  const tableRowsHtml = ALL_SECTIONS.map(function(sec) {
+    const headerRow =
+      '<tr class="p-sec-row">' +
+        '<td colspan="4">หมวดที่ ' + sec.num + ' : ' + escapeHtml(sec.title) + '</td>' +
+      '</tr>';
+
+    const itemRows = sec.items.map(function(item, iIdx) {
+      const key = sec.idx + '_' + iIdx;
+      const status = detail[key] || '';
+      const isOk = status === 'ปกติ';
+      const isNg = status === 'ผิดปกติ';
+      const itemTitle = item.hasVoltage && voltage !== '-'
+        ? escapeHtml(item.name) + ' <strong>[ไฟทดสอบ: ' + escapeHtml(voltage) + ']</strong>'
+        : escapeHtml(item.name);
+
+      return (
+        '<tr>' +
+          '<td class="p-center" style="width:42px;">' + item.seq + '</td>' +
+          '<td>' + itemTitle + '</td>' +
+          '<td class="p-center ' + (isOk ? 'p-mark-ok' : '') + '" style="width:72px;">' + (isOk ? '✓ ปกติ' : '[ &nbsp; ]') + '</td>' +
+          '<td class="p-center ' + (isNg ? 'p-mark-ng' : '') + '" style="width:82px;">' + (isNg ? '✗ ผิดปกติ' : '[ &nbsp; ]') + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    return headerRow + itemRows;
+  }).join('');
+
+  const burninStart = record.burnin_start || '-';
+  const burninEnd = record.burnin_end || '-';
+  const burninDur = record.burnin_duration || '-';
+  const remarkText = (record.remark && record.remark !== '-') ? escapeHtml(record.remark) : 'ไม่มีรายการแก้ไขเพิ่มเติม';
+  const inspectorName = (record.inspector && record.inspector !== '-') ? escapeHtml(record.inspector) : '........................................';
+  const approverName = (record.approver && record.approver !== '-') ? escapeHtml(record.approver) : '........................................';
+  const printedAt = new Date().toLocaleString('th-TH', {
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+  });
+
+  return (
+    '<div class="p-header">' +
+      '<div class="p-brand">' +
+        '<img src="cropped-SMC-logo.png" alt="SMC Logo" onerror="this.style.display=\'none\'">' +
+        '<div class="p-title-box">' +
+          '<h2>ใบรับรองผลการตรวจสอบคุณภาพกล่อง iSmart OEE (QC Checksheet)</h2>' +
+          '<p>Smart Manufacturing Center (SMC) — Testbed Inspection Portal</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="' + stampClass + '">' +
+        '<span class="st-main">' + stampMain + '</span>' +
+        '<span class="st-sub">' + stampSub + '</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<table class="p-meta-table">' +
+      '<tr>' +
+        '<td class="p-meta-label">หมายเลข / รหัสกล่อง:</td>' +
+        '<td class="p-meta-val"><strong>' + escapeHtml(record.box_code || '-') + '</strong></td>' +
+        '<td class="p-meta-label">วันที่ตรวจสอบ:</td>' +
+        '<td class="p-meta-val">' + escapeHtml(formatDateCell(record.check_date)) + '</td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td class="p-meta-label">แรงดันไฟทดสอบ:</td>' +
+        '<td class="p-meta-val">' + escapeHtml(voltage) + '</td>' +
+        '<td class="p-meta-label">สรุปผลการตรวจ:</td>' +
+        '<td class="p-meta-val">ผ่าน <strong>' + okCount + '</strong> / ' + total + ' รายการ (ไม่ผ่าน <strong>' + ngCount + '</strong>)</td>' +
+      '</tr>' +
+    '</table>' +
+
+    '<table class="p-check-table">' +
+      '<thead>' +
+        '<tr>' +
+          '<th style="width:42px;">ข้อที่</th>' +
+          '<th>หัวข้อรายการตรวจสอบ</th>' +
+          '<th style="width:72px;">ปกติ (OK)</th>' +
+          '<th style="width:82px;">ผิดปกติ (NG)</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' + tableRowsHtml + '</tbody>' +
+    '</table>' +
+
+    '<div class="p-burnin-note">' +
+      '<strong>บันทึกการทดสอบต่อเนื่อง (Burn-in Test):</strong> &nbsp;&nbsp;' +
+      'เริ่มทดสอบ: ' + escapeHtml(burninStart) + ' &nbsp;|&nbsp; ' +
+      'สิ้นสุดทดสอบ: ' + escapeHtml(burninEnd) + ' &nbsp;|&nbsp; ' +
+      'รวมระยะเวลา: <strong>' + escapeHtml(burninDur) + '</strong>' +
+    '</div>' +
+
+    '<div class="p-remark-box">' +
+      '<strong>รายการที่ต้องแก้ไข / ติดตาม และหมายเหตุ:</strong><br>' +
+      remarkText +
+    '</div>' +
+
+    '<div class="p-sign-grid">' +
+      '<div class="p-sign-box">' +
+        '<div><strong>ผู้ตรวจสอบ (Inspector)</strong></div>' +
+        '<div class="p-sign-line"></div>' +
+        '<div>( ' + inspectorName + ' )</div>' +
+        '<div style="font-size:8pt; color:#4b5563; margin-top:2px;">วันที่: ' + escapeHtml(formatDateCell(record.check_date)) + '</div>' +
+      '</div>' +
+      '<div class="p-sign-box">' +
+        '<div><strong>ผู้รับทราบ / อนุมัติ (Approver)</strong></div>' +
+        '<div class="p-sign-line"></div>' +
+        '<div>( ' + approverName + ' )</div>' +
+        '<div style="font-size:8pt; color:#4b5563; margin-top:2px;">วันที่: ______/______/__________</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="p-footer-note">' +
+      '<span>เอกสารแนบประจำกล่อง iSmart OEE — ยืนยันผลการทดสอบก่อนส่งมอบ/ติดตั้ง</span>' +
+      '<span>พิมพ์เอกสารเมื่อ: ' + escapeHtml(printedAt) + '</span>' +
+    '</div>'
+  );
+}
+
+function triggerPrintRecord(record) {
+  const sheet = document.getElementById('printSheet');
+  if (!sheet) return;
+  sheet.innerHTML = generatePrintSheetHTML(record);
+
+  const origTitle = document.title;
+  const safeBox = (record.box_code && record.box_code !== '-')
+    ? record.box_code.replace(/[^a-zA-Z0-9ก-๙_-]/g, '_')
+    : 'iSmart_OEE_Box';
+  document.title = 'QC_Certificate_' + safeBox;
+
+  window.print();
+
+  setTimeout(function() {
+    document.title = origTitle;
+  }, 500);
+}
+
+function printCurrentForm() {
+  const record = buildCurrentRecord();
+  triggerPrintRecord(record);
+}
+
+function printHistoryRow(index) {
+  const record = currentFilteredLogs[index];
+  if (!record) return;
+  triggerPrintRecord(record);
+}
+
+/* =========================================================
+   HISTORY & FILTER FUNCTIONS
+   ========================================================= */
 function formatDateCell(val) {
   if (!val) return '-';
   const str = String(val);
@@ -814,7 +1251,8 @@ function formatBurnin(r) {
 
 function getVoltageDisplay(r) {
   if (r.power_voltage && r.power_voltage !== '-') return r.power_voltage;
-  if (r.detail && r.detail.power_voltage) return r.detail.power_voltage;
+  const detail = parseDetailObject(r.detail);
+  if (detail && detail.power_voltage) return detail.power_voltage;
   return '-';
 }
 
@@ -842,6 +1280,7 @@ function applyHistoryFilter() {
     return searchable.indexOf(q) !== -1;
   });
 
+  currentFilteredLogs = filtered;
   renderHistory(filtered, q.length > 0);
 }
 
@@ -863,22 +1302,25 @@ function renderHistory(list, isFiltered) {
   }
 
   if (rows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" class="empty-row">ไม่พบประวัติที่ตรงกับคำค้นหา</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10" class="empty-row">ไม่พบประวัติที่ตรงกับคำค้นหา</td></tr>';
     return;
   }
 
-  tbody.innerHTML = rows.map(function(r) {
+  tbody.innerHTML = rows.map(function(r, idx) {
     return (
       '<tr>' +
-        '<td>' + formatDateCell(r.check_date) + '</td>' +
-        '<td><strong>' + (r.box_code || '-') + '</strong></td>' +
-        '<td>' + getVoltageDisplay(r) + '</td>' +
-        '<td>' + (r.inspector || '-') + '</td>' +
+        '<td>' + escapeHtml(formatDateCell(r.check_date)) + '</td>' +
+        '<td><strong>' + escapeHtml(r.box_code || '-') + '</strong></td>' +
+        '<td>' + escapeHtml(getVoltageDisplay(r)) + '</td>' +
+        '<td>' + escapeHtml(r.inspector || '-') + '</td>' +
         '<td>' + (r.total_items != null ? r.total_items : ALL_ITEMS.length) + '</td>' +
         '<td style="color:#34d399;font-weight:600;">' + (r.ok_count != null ? r.ok_count : 0) + '</td>' +
         '<td style="color:#f87171;font-weight:600;">' + (r.ng_count != null ? r.ng_count : 0) + '</td>' +
-        '<td>' + formatBurnin(r) + '</td>' +
-        '<td>' + (r.remark || '-') + '</td>' +
+        '<td>' + escapeHtml(formatBurnin(r)) + '</td>' +
+        '<td>' + escapeHtml(r.remark || '-') + '</td>' +
+        '<td style="text-align:center;">' +
+          '<button type="button" class="btn btn-print btn-sm" onclick="printHistoryRow(' + idx + ')">🖨️ พิมพ์</button>' +
+        '</td>' +
       '</tr>'
     );
   }).join('');
