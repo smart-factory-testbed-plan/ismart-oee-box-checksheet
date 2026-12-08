@@ -698,7 +698,7 @@
       <div class="block-footer">
         <span style="font-size:0.78rem; color:var(--muted);">* บันทึกเข้าแท็บ <strong>oee_box_qc</strong></span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-print" type="button" onclick="printCurrentForm()">🖨️ พิมพ์ใบ QC (PDF)</button>
+          <button class="btn btn-print" type="button" onclick="printCurrentForm()">🖨️ พิมพ์ (PDF)</button>
           <button class="btn btn-primary" type="button" onclick="submitChecksheet()">บันทึกผล</button>
         </div>
       </div>
@@ -716,7 +716,7 @@
             oninput="applyHistoryFilter()"
           />
           <button class="btn" type="button" onclick="clearSearch()">ล้างคำค้น</button>
-          <button class="btn" type="button" onclick="loadHistory()">รีเฟรชประวัติ</button>
+          <button class="btn" type="button" onclick="loadHistory()">รีเฟรช</button>
           <span class="filter-count" id="historyCount">0 รายการ</span>
         </div>
       </div>
@@ -751,55 +751,55 @@ const LOCAL_KEY = 'ismart_oee_box_qc_v1';
 const ALL_SECTIONS = [
   {
     idx: 0, num: '1',
-    title: 'การจ่ายไฟและการแสดงผล',
+    title: 'การจ่ายไฟและการแสดงผล(ตรวจสอบ 2 รายการ)',
     items: [
-      { seq: 1, name: 'แหล่งจ่ายไฟและการเริ่มทำงาน (9–24 VDC)', hasVoltage: true },
-      { seq: 2, name: 'Local Dashboard ผ่าน Micro HDMI' }
+      { seq: 1.1, name: 'แหล่งจ่ายไฟและการเริ่มทำงาน (9–24 VDC)', hasVoltage: true },
+      { seq: 1.2, name: 'Local Dashboard ผ่าน Micro HDMI' }
     ]
   },
   {
     idx: 1, num: '2',
-    title: 'การเชื่อมต่อเครือข่ายและ Dashboard',
+    title: 'การเชื่อมต่อเครือข่ายและ Dashboard (ตรวจสอบ 4 รายการ)',
     items: [
-      { seq: 3, name: 'LAN (ไฟ LED สีเขียว / ค่า Default)' },
-      { seq: 4, name: 'Wi-Fi (ตั้งค่าและเชื่อมต่อสำเร็จ)' },
-      { seq: 5, name: 'Remote Local Dashboard (พอร์ต 1880) และ Grafana Dashboard (พอร์ต 3000)' },
-      { seq: 6, name: 'การเปิด–ปิด Grafana Dashboard' }
+      { seq: 2.1, name: 'LAN (ไฟ LED สีเขียว / ค่า Default)' },
+      { seq: 2.2, name: 'Wi-Fi (ตั้งค่าและเชื่อมต่อสำเร็จ)' },
+      { seq: 2.3, name: 'Remote Local Dashboard (พอร์ต 1880) และ Grafana Dashboard (พอร์ต 3000)' },
+      { seq: 2.4, name: 'การเปิด–ปิด Grafana Dashboard' }
     ]
   },
   {
     idx: 2, num: '3',
-    title: 'Firmware และการรับส่งข้อมูล',
+    title: 'Firmware และการรับส่งข้อมูล(ตรวจสอบ 2 รายการ)',
     items: [
-      { seq: 7, name: 'สถานะ Firmware (เวอร์ชัน / การอัปเดตและรีบูต)' },
-      { seq: 8, name: 'FTP Connection (เชื่อมต่อและพบโฟลเดอร์ /ftp_data)' }
+      { seq: 3.1, name: 'สถานะ Firmware (เวอร์ชัน / การอัปเดตและรีบูต)' },
+      { seq: 3.2, name: 'FTP Connection (เชื่อมต่อและพบโฟลเดอร์ /ftp_data)' }
     ]
   },
   {
     idx: 3, num: '4',
-    title: 'การทดสอบ Sensor Input และสัญญาณ',
+    title: 'การทดสอบ Sensor Input และสัญญาณ(ตรวจสอบ 4 รายการ)',
     items: [
-      { seq: 9, name: 'การสื่อสารกับ Arduino ผ่าน RS232 (COM Port / Speed 9600)' },
-      { seq: 10, name: 'ไฟแสดงสถานะ DI (ปุ่ม 1–9, -, +, Off Sensor, Reset)' },
-      { seq: 11, name: 'สถานะเครื่องจักรและ Event (On/Off, Running, Minor Stop, Break Down, Break)' },
-      { seq: 12, name: 'ข้อมูล Product OK/NG และปุ่ม INP6–INP9' }
+      { seq: 4.1, name: 'การสื่อสารกับ Arduino ผ่าน RS232 (COM Port / Speed 9600)' },
+      { seq: 4.2, name: 'ไฟแสดงสถานะ DI (ปุ่ม 1–9, -, +, Off Sensor, Reset)' },
+      { seq: 4.3, name: 'สถานะเครื่องจักรและ Event (On/Off, Running, Minor Stop, Break Down, Break)' },
+      { seq: 4.4, name: 'ข้อมูล Product OK/NG และปุ่ม INP6–INP9' }
     ]
   },
   {
     idx: 4, num: '5',
-    title: 'การสื่อสาร Modbus และการปิดระบบ',
+    title: 'การสื่อสาร Modbus และการปิดระบบ(ตรวจสอบ 3 รายการ)',
     items: [
-      { seq: 13, name: 'Modbus TCP (QC_ModbusTCP.msw)' },
-      { seq: 14, name: 'Modbus RS485 (QC_ModbusRS485.msw)' },
-      { seq: 15, name: 'การปิดกล่อง iSmart OEE (Shutdown ผ่านเมนู Power)' }
+      { seq: 5.1, name: 'Modbus TCP (QC_ModbusTCP.msw)' },
+      { seq: 5.2, name: 'Modbus RS485 (QC_ModbusRS485.msw)' },
+      { seq: 5.3, name: 'การปิดกล่อง iSmart OEE (Shutdown ผ่านเมนู Power)' }
     ]
   },
   {
     idx: 5, num: '6',
-    title: 'การทดสอบการทำงานต่อเนื่อง (Burn-in Test)',
+    title: 'การทดสอบการทำงานต่อเนื่อง Burn-in Test(ตรวจสอบ 1 รายการ)',
     hasBurnin: true,
     items: [
-      { seq: 17, name: 'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง' }
+      { seq: 6.1, name: 'กล่อง iSmart OEE และระบบที่เกี่ยวข้อง' }
     ]
   }
 ];
