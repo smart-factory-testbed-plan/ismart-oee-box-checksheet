@@ -413,9 +413,6 @@
     tr:hover td { background: rgba(220, 38, 38, 0.06); }
     .empty-row { text-align: center; color: var(--muted); padding: 16px; }
 
-    /* =========================================================
-       PRINT SHEET (A4 QC INSPECTION CERTIFICATE)
-       ========================================================= */
     #printSheet {
       display: none;
     }
@@ -745,7 +742,6 @@
     </div>
   </div>
 
-  <!-- พื้นที่สำหรับแสดงผลตอนสั่ง Print / Export PDF -->
   <div id="printSheet"></div>
 
 <script>
@@ -1046,9 +1042,6 @@ async function submitChecksheet() {
   }
 }
 
-/* =========================================================
-   PRINT / PDF EXPORT FUNCTIONS
-   ========================================================= */
 function parseDetailObject(rawDetail) {
   if (!rawDetail) return {};
   if (typeof rawDetail === 'object') return rawDetail;
@@ -1227,9 +1220,6 @@ function printHistoryRow(index) {
   triggerPrintRecord(record);
 }
 
-/* =========================================================
-   HISTORY & FILTER FUNCTIONS
-   ========================================================= */
 function formatDateCell(val) {
   if (!val) return '-';
   const str = String(val);
